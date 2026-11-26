@@ -1,0 +1,189 @@
+{
+  "hotels": {
+    "Conrad Pune": {
+      "place": "Pune (MH)",
+      "price_per_day": 9600.0
+    },
+    "Fairmont Jaipur": {
+      "place": "Jaipur (RJ)",
+      "price_per_day": 8200.0
+    },
+    "ITC Gardenia Bengaluru": {
+      "place": "Bengaluru (KA)",
+      "price_per_day": 10500.0
+    },
+    "ITC Grand Chola Chennai": {
+      "place": "Chennai (TN)",
+      "price_per_day": 11200.0
+    },
+    "ITC Maurya New Delhi": {
+      "place": "Delhi (DL)",
+      "price_per_day": 8900.0
+    },
+    "JW Marriott Kolkata": {
+      "place": "Kolkata (WB)",
+      "price_per_day": 7900.0
+    },
+    "JW Marriott Pune": {
+      "place": "Pune (MH)",
+      "price_per_day": 8400.0
+    },
+    "Novotel Hyderabad": {
+      "place": "Hyderabad (TS)",
+      "price_per_day": 6400.0
+    },
+    "Rambagh Palace Jaipur": {
+      "place": "Jaipur (RJ)",
+      "price_per_day": 16800.0
+    },
+    "Taj Coromandel Chennai": {
+      "place": "Chennai (TN)",
+      "price_per_day": 8700.0
+    },
+    "Taj Falaknuma Palace": {
+      "place": "Hyderabad (TS)",
+      "price_per_day": 15500.0
+    },
+    "Taj Fort Aguada Resort": {
+      "place": "Goa (GA)",
+      "price_per_day": 12400.0
+    },
+    "Taj Mahal Palace Mumbai": {
+      "place": "Mumbai (MH)",
+      "price_per_day": 14500.0
+    },
+    "The Leela Palace Bengaluru": {
+      "place": "Bengaluru (KA)",
+      "price_per_day": 13200.0
+    },
+    "The Oberoi Grand Kolkata": {
+      "place": "Kolkata (WB)",
+      "price_per_day": 10800.0
+    },
+    "The Oberoi New Delhi": {
+      "place": "Delhi (DL)",
+      "price_per_day": 13800.0
+    },
+    "Trident Nariman Point": {
+      "place": "Mumbai (MH)",
+      "price_per_day": 9200.0
+    },
+    "W Goa Vagator": {
+      "place": "Goa (GA)",
+      "price_per_day": 11500.0
+    }
+  },
+  "places": [
+    "Bengaluru (KA)",
+    "Chennai (TN)",
+    "Delhi (DL)",
+    "Goa (GA)",
+    "Hyderabad (TS)",
+    "Jaipur (RJ)",
+    "Kolkata (WB)",
+    "Mumbai (MH)",
+    "Pune (MH)"
+  ],
+  "company_preferences": {
+    "Infosys": {
+      "ITC Maurya New Delhi": 0.0845,
+      "W Goa Vagator": 0.0837,
+      "JW Marriott Pune": 0.0835,
+      "Taj Coromandel Chennai": 0.0819,
+      "Fairmont Jaipur": 0.0815,
+      "Novotel Hyderabad": 0.0798,
+      "ITC Gardenia Bengaluru": 0.0792,
+      "Trident Nariman Point": 0.079,
+      "JW Marriott Kolkata": 0.0767,
+      "ITC Grand Chola Chennai": 0.0329,
+      "Rambagh Palace Jaipur": 0.0312,
+      "The Oberoi New Delhi": 0.0308,
+      "The Leela Palace Bengaluru": 0.0306,
+      "The Oberoi Grand Kolkata": 0.0298,
+      "Taj Fort Aguada Resort": 0.0295,
+      "Conrad Pune": 0.0293,
+      "Taj Falaknuma Palace": 0.0284,
+      "Taj Mahal Palace Mumbai": 0.0276
+    },
+    "Reliance Industries": {
+      "The Oberoi Grand Kolkata": 0.085,
+      "Taj Falaknuma Palace": 0.0829,
+      "ITC Grand Chola Chennai": 0.0817,
+      "The Oberoi New Delhi": 0.0817,
+      "Rambagh Palace Jaipur": 0.0802,
+      "The Leela Palace Bengaluru": 0.0786,
+      "Taj Fort Aguada Resort": 0.0785,
+      "Conrad Pune": 0.0778,
+      "Taj Mahal Palace Mumbai": 0.0755,
+      "Novotel Hyderabad": 0.0331,
+      "Taj Coromandel Chennai": 0.0328,
+      "W Goa Vagator": 0.0316,
+      "JW Marriott Pune": 0.0315,
+      "JW Marriott Kolkata": 0.0306,
+      "ITC Maurya New Delhi": 0.0301,
+      "Trident Nariman Point": 0.03,
+      "ITC Gardenia Bengaluru": 0.0296,
+      "Fairmont Jaipur": 0.0289
+    },
+    "TCS": {
+      "ITC Grand Chola Chennai": 0.0842,
+      "The Leela Palace Bengaluru": 0.0839,
+      "Taj Falaknuma Palace": 0.0823,
+      "Rambagh Palace Jaipur": 0.0819,
+      "Conrad Pune": 0.08,
+      "The Oberoi Grand Kolkata": 0.08,
+      "Taj Fort Aguada Resort": 0.0777,
+      "The Oberoi New Delhi": 0.0755,
+      "Taj Mahal Palace Mumbai": 0.0749,
+      "JW Marriott Pune": 0.0366,
+      "ITC Gardenia Bengaluru": 0.0318,
+      "W Goa Vagator": 0.0313,
+      "Fairmont Jaipur": 0.0312,
+      "ITC Maurya New Delhi": 0.0305,
+      "Novotel Hyderabad": 0.0305,
+      "JW Marriott Kolkata": 0.0299,
+      "Trident Nariman Point": 0.0298,
+      "Taj Coromandel Chennai": 0.028
+    },
+    "Wipro": {
+      "JW Marriott Kolkata": 0.0839,
+      "ITC Gardenia Bengaluru": 0.0825,
+      "Fairmont Jaipur": 0.0813,
+      "JW Marriott Pune": 0.081,
+      "W Goa Vagator": 0.0801,
+      "ITC Maurya New Delhi": 0.0793,
+      "Novotel Hyderabad": 0.077,
+      "Trident Nariman Point": 0.0763,
+      "Taj Coromandel Chennai": 0.0757,
+      "ITC Grand Chola Chennai": 0.0343,
+      "The Oberoi New Delhi": 0.0332,
+      "The Oberoi Grand Kolkata": 0.0325,
+      "Rambagh Palace Jaipur": 0.0318,
+      "Taj Fort Aguada Resort": 0.0317,
+      "Taj Mahal Palace Mumbai": 0.0315,
+      "The Leela Palace Bengaluru": 0.0303,
+      "Conrad Pune": 0.0295,
+      "Taj Falaknuma Palace": 0.0281
+    },
+    "Zomato": {
+      "W Goa Vagator": 0.0838,
+      "JW Marriott Kolkata": 0.0826,
+      "ITC Maurya New Delhi": 0.0825,
+      "Trident Nariman Point": 0.0811,
+      "Fairmont Jaipur": 0.0801,
+      "JW Marriott Pune": 0.0794,
+      "Taj Coromandel Chennai": 0.0784,
+      "ITC Gardenia Bengaluru": 0.0775,
+      "Novotel Hyderabad": 0.0754,
+      "The Leela Palace Bengaluru": 0.034,
+      "Rambagh Palace Jaipur": 0.0326,
+      "ITC Grand Chola Chennai": 0.0323,
+      "The Oberoi New Delhi": 0.0319,
+      "The Oberoi Grand Kolkata": 0.0313,
+      "Taj Fort Aguada Resort": 0.0302,
+      "Taj Falaknuma Palace": 0.0293,
+      "Conrad Pune": 0.0292,
+      "Taj Mahal Palace Mumbai": 0.0286
+    }
+  }
+}

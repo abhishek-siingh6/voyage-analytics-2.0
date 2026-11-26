@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyage Analytics 2.0 · India Travel AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 15%, rgba(56,189,248,0.12), transparent 35%),
+                  radial-gradient(circle at 85% 20%, rgba(99,102,241,0.16), transparent 40%), #050b18;
+      color: #f8fafc; min-height: 100vh; padding: 40px 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(13,28,56,0.92), rgba(8,17,36,0.95));
+      border: 1px solid rgba(56,189,248,0.3); border-radius: 22px; padding: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+      color: #7dd3fc; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 42px; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(90deg, #fff, #7dd3fc, #a5b4fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: #94a3b8; font-size: 16px; margin-top: 10px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 30px; }
+    .card {
+      background: rgba(16,30,58,0.8); border: 1px solid rgba(99,149,255,0.22);
+      border-radius: 18px; padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.55); }
+    .card-label { color: #8da5c5; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .card-val { font-size: 30px; font-weight: 850; margin: 8px 0 4px; }
+    .card-sub { color: #34d399; font-size: 12.5px; font-weight: 600; }
+    .cta {
+      display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #6366f1); color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 14px;
+    }
+    .note { color: #94a3b8; font-size: 13px; margin-top: 18px; }
+    code { background: rgba(15,23,42,0.8); padding: 2px 7px; border-radius: 6px; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">🇮🇳 INDIAN AVIATION &amp; HOSPITALITY INTELLIGENCE</div>
+      <h1>Voyage Analytics 2.0</h1>
+      <p class="subtitle">
+        All-in-One Indian Travel Planner powered by Machine Learning — Flight Fare Prediction (₹),
+        Multi-Passenger Gender Classification, Personalized Hotel Recommendations, and Full ML Efficiency Benchmarks.
+      </p>
+      <a class="cta" href="https://github.com/abhishek-siingh6/voyage-analytics-2.0" target="_blank">View Source on GitHub →</a>
+      <p class="note">
+        Note: GitHub Pages hosts this static showcase. To run the interactive Streamlit + Flask ML app locally:
+        <code>pip install -r requirements.txt &amp;&amp; python app.py</code>
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Flight Price XGBoost</div>
+        <div class="card-val">R² 0.9958</div>
+        <div class="card-sub">MAE: ₹185.83 · 9 Indian Cities</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Gender Classifier RF</div>
+        <div class="card-val">100.0%</div>
+        <div class="card-sub">Macro F1: 1.0000 · Indian Names</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Hotel Recommender</div>
+        <div class="card-val">0.116 ms</div>
+        <div class="card-sub">18 Indian Hotels · 100% Place Match</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Automated Test Suite</div>
+        <div class="card-val">42 Passed</div>
+        <div class="card-sub">84% Coverage · pytest</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

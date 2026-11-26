@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-11-26T16:08:09.233328+00:00",
+  "currency": "INR",
+  "region": "India",
+  "flight_price": {
+    "model_name": "voyage_flight_price",
+    "task": "Regression (Flight Price in INR)",
+    "production_algorithm": "XGBRegressor",
+    "dataset_rows": 80000,
+    "train_rows": 63054,
+    "test_rows": 16946,
+    "artifact_size_mb": 1.4262,
+    "primary_metrics": {
+      "algorithm": "XGBRegressor (Production)",
+      "is_production": true,
+      "r2": 0.9958,
+      "cv_r2": 0.9962,
+      "mae": 185.83,
+      "rmse": 253.78,
+      "mape_pct": 2.28,
+      "train_or_load_time_s": 0.028,
+      "inference_latency_ms": 5.432,
+      "throughput_rps": 184.1
+    },
+    "benchmarks": [
+      {
+        "algorithm": "XGBRegressor (Production)",
+        "is_production": true,
+        "r2": 0.9958,
+        "cv_r2": 0.9962,
+        "mae": 185.83,
+        "rmse": 253.78,
+        "mape_pct": 2.28,
+        "train_or_load_time_s": 0.028,
+        "inference_latency_ms": 5.432,
+        "throughput_rps": 184.1
+      },
+      {
+        "algorithm": "GradientBoostingRegressor",
+        "is_production": false,
+        "r2": 0.9956,
+        "cv_r2": 0.9956,
+        "mae": 187.8,
+        "rmse": 257.45,
+        "mape_pct": 2.35,
+        "train_or_load_time_s": 11.045,
+        "inference_latency_ms": 5.511,
+        "throughput_rps": 181.5
+      },
+      {
+        "algorithm": "RandomForestRegressor",
+        "is_production": false,
+        "r2": 0.9924,
+        "cv_r2": 0.9924,
+        "mae": 242.38,
+        "rmse": 340.1,
+        "mape_pct": 3.2,
+        "train_or_load_time_s": 2.269,
+        "inference_latency_ms": 38.798,
+        "throughput_rps": 25.8
+      },
+      {
+        "algorithm": "Ridge Regression (Baseline)",
+        "is_production": false,
+        "r2": 0.9155,
+        "cv_r2": 0.9155,
+        "mae": 833.69,
+        "rmse": 1134.78,
+        "mape_pct": 11.93,
+        "train_or_load_time_s": 0.074,
+        "inference_latency_ms": 8.866,
+        "throughput_rps": 112.8
+      }
+    ],
+    "feature_importances": [
+      {
+        "feature": "flightType_firstClass",
+        "importance": 0.3384
+      },
+      {
+        "feature": "flightType_economic",
+        "importance": 0.1605
+      },
+      {
+        "feature": "flightType_premium",
+        "importance": 0.1389
+      },
+      {
+        "feature": "time",
+        "importance": 0.1257
+      },
+      {
+        "feature": "distance",
+        "importance": 0.1248
+      },
+      {
+        "feature": "agency_Vistara",
+        "importance": 0.0272
+      },
+      {
+        "feature": "agency_Air India",
+        "importance": 0.0172
+      },
+      {
+        "feature": "to_Jaipur (RJ)",
+        "importance": 0.0128
+      },
+      {
+        "feature": "from_Kolkata (WB)",
+        "importance": 0.0115
+      },
+      {
+        "feature": "to_Kolkata (WB)",
+        "importance": 0.0101
+      }
+    ],
+    "sample_predictions": [
+      {
+        "actual": 5358.49,
+        "predicted": 5250.78
+      },
+      {
+        "actual": 2946.88,
+        "predicted": 2984.08
+      },
+      {
+        "actual": 16734.89,
+        "predicted": 15844.16
+      },
+      {
+        "actual": 5622.29,
+        "predicted": 5712.91
+      },
+      {
+        "actual": 5023.79,
+        "predicted": 5210.85
+      },
+      {
+        "actual": 8752.04,
+        "predicted": 9475.27
+      },
+      {
+        "actual": 8825.04,
+        "predicted": 8878.67
+      },
+      {
+        "actual": 3199.83,
+        "predicted": 3388.42
+      },
+      {
+        "actual": 2908.99,
+        "predicted": 3016.67
+      },
+      {
+        "actual": 4459.86,
+        "predicted": 4449.49
+      },
+      {
+        "actual": 11249.62,
+        "predicted": 11235.57
+      },
+      {
+        "actual": 10370.9,
+        "predicted": 10244.67
+      },
+      {
+        "actual": 10384.12,
+        "predicted": 10355.95
+      },
+      {
+        "actual": 7865.83,
+        "predicted": 7842.31
+      },
+      {
+        "actual": 7954.74,
+        "predicted": 8153.52
+      },
+      {
+        "actual": 7141.72,
+        "predicted": 7347.27
+      },
+      {
+        "actual": 11068.41,
+        "predicted": 11140.16
+      },
+      {
+        "actual": 8135.16,
+        "predicted": 8191.81
+      },
+      {
+        "actual": 5983.12,
+        "predicted": 5937.46
+      },
+      {
+        "actual": 6053.82,
+        "predicted": 6110.81
+      },
+      {
+        "actual": 6974.26,
+        "predicted": 6928.24
+      },
+      {
+        "actual": 8173.51,
+        "predicted": 8393.23
+      },
+      {
+        "actual": 11074.43,
+        "predicted": 11323.73
+      },
+      {
+        "actual": 3939.83,
+        "predicted": 4060.54
+      },
+      {
+        "actual": 11973.22,
+        "predicted": 12268.05
+      },
+      {
+        "actual": 15205.95,
+        "predicted": 15252.68
+      },
+      {
+        "actual": 8733.94,
+        "predicted": 8579.25
+      },
+      {
+        "actual": 10956.72,
+        "predicted": 11000.03
+      },
+      {
+        "actual": 7778.98,
+        "predicted": 7946.1
+      },
+      {
+        "actual": 2838.14,
+        "predicted": 2777.55
+      },
+      {
+        "actual": 5768.1,
+        "predicted": 5469.17
+      },
+      {
+        "actual": 3900.26,
+        "predicted": 3793.3
+      },
+      {
+        "actual": 11199.98,
+        "predicted": 11118.49
+      },
+      {
+        "actual": 3753.39,
+        "predicted": 3633.29
+      },
+      {
+        "actual": 10019.37,
+        "predicted": 10242.53
+      },
+      {
+        "actual": 12068.97,
+        "predicted": 12016.0
+      },
+      {
+        "actual": 5131.55,
+        "predicted": 5157.82
+      },
+      {
+        "actual": 11303.0,
+        "predicted": 11665.32
+      },
+      {
+        "actual": 13568.7,
+        "predicted": 13926.35
+      },
+      {
+        "actual": 5657.98,
+        "predicted": 5772.26
+      },
+      {
+        "actual": 8248.4,
+        "predicted": 8548.98
+      },
+      {
+        "actual": 10766.76,
+        "predicted": 10385.84
+      },
+      {
+        "actual": 4311.47,
+        "predicted": 4282.58
+      },
+      {
+        "actual": 7176.57,
+        "predicted": 7350.3
+      },
+      {
+        "actual": 7249.17,
+        "predicted": 7426.25
+      },
+      {
+        "actual": 18501.44,
+        "predicted": 18715.36
+      },
+      {
+        "actual": 9736.88,
+        "predicted": 9597.96
+      },
+      {
+        "actual": 5314.52,
+        "predicted": 5313.36
+      },
+      {
+        "actual": 2838.31,
+        "predicted": 2731.75
+      },
+      {
+        "actual": 2681.07,
+        "predicted": 2658.66
+      },
+      {
+        "actual": 6073.58,
+        "predicted": 6013.65
+      },
+      {
+        "actual": 13044.59,
+        "predicted": 12883.48
+      },
+      {
+        "actual": 13025.8,
+        "predicted": 13074.52
+      },
+      {
+        "actual": 6699.76,
+        "predicted": 6874.65
+      },
+      {
+        "actual": 3930.09,
+        "predicted": 3827.02
+      },
+      {
+        "actual": 6861.2,
+        "predicted": 6871.38
+      },
+      {
+        "actual": 10154.24,
+        "predicted": 10046.1
+      },
+      {
+        "actual": 6359.88,
+        "predicted": 6445.79
+      },
+      {
+        "actual": 8515.11,
+        "predicted": 8354.32
+      },
+      {
+        "actual": 3573.34,
+        "predicted": 3543.36
+      }
+    ]
+  },
+  "gender_classifier": {
+    "model_name": "voyage_gender",
+    "task": "Multi-class Classification (Gender)",
+    "production_algorithm": "RandomForestClassifier",
+    "dataset_rows": 2000,
+    "train_rows": 1600,
+    "test_rows": 400,
+    "classes": [
+      "female",
+      "male",
+      "none"
+    ],
+    "confusion_matrix": [
+      [
+        166,
+        0,
+        0
+      ],
+      [
+        0,
+        173,
+        0
+      ],
+      [
+        0,
+        0,
+        61
+      ]
+    ],
+    "artifact_size_mb": 1.0561,
+    "primary_metrics": {
+      "algorithm": "RandomForestClassifier (Production)",
+      "is_production": true,
+      "accuracy": 1.0,
+      "cv_accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "train_or_load_time_s": 0.107,
+      "inference_latency_ms": 79.451,
+      "throughput_rps": 12.6
+    },
+    "benchmarks": [
+      {
+        "algorithm": "RandomForestClassifier (Production)",
+        "is_production": true,
+        "accuracy": 1.0,
+        "cv_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "train_or_load_time_s": 0.107,
+        "inference_latency_ms": 79.451,
+        "throughput_rps": 12.6
+      },
+      {
+        "algorithm": "LogisticRegression (Baseline)",
+        "is_production": false,
+        "accuracy": 1.0,
+        "cv_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "train_or_load_time_s": 0.1,
+        "inference_latency_ms": 6.124,
+        "throughput_rps": 163.3
+      },
+      {
+        "algorithm": "GradientBoostingClassifier",
+        "is_production": false,
+        "accuracy": 1.0,
+        "cv_accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "train_or_load_time_s": 2.612,
+        "inference_latency_ms": 4.74,
+        "throughput_rps": 211.0
+      }
+    ]
+  },
+  "hotel_recommender": {
+    "model_name": "voyage_recommendation",
+    "task": "Content-Based + Company Personalisation",
+    "production_algorithm": "Weighted Multi-Signal Scorer + Inverted Index",
+    "n_hotels": 18,
+    "n_places": 9,
+    "n_companies": 5,
+    "catalog_size_kb": 5.55,
+    "primary_metrics": {
+      "place_match_rate": 1.0,
+      "budget_compliance_rate": 1.0,
+      "avg_top_score": 77.41,
+      "inference_latency_ms": 0.116,
+      "throughput_rps": 8620.7,
+      "queries_evaluated": 27
+    }
+  }
+}
