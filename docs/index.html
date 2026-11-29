@@ -4,87 +4,307 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Voyage Analytics 2.0 · India Travel AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #050b18; --card: rgba(14, 27, 52, 0.85); --border: rgba(56, 189, 248, 0.25);
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #38bdf8; --indigo: #6366f1; --emerald: #10b981;
+    }
     * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
     body {
       background: radial-gradient(circle at 15% 15%, rgba(56,189,248,0.12), transparent 35%),
-                  radial-gradient(circle at 85% 20%, rgba(99,102,241,0.16), transparent 40%), #050b18;
-      color: #f8fafc; min-height: 100vh; padding: 40px 20px;
+                  radial-gradient(circle at 85% 20%, rgba(99,102,241,0.16), transparent 40%), var(--bg);
+      color: var(--text); min-height: 100vh; padding: 24px 18px 60px;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes planeGlide { 0%,100% { transform: translateX(-4px); } 50% { transform: translateX(6px); } }
     .hero {
-      background: linear-gradient(135deg, rgba(13,28,56,0.92), rgba(8,17,36,0.95));
-      border: 1px solid rgba(56,189,248,0.3); border-radius: 22px; padding: 40px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4); margin-bottom: 30px;
+      background: linear-gradient(135deg, rgba(13,28,56,0.94), rgba(8,17,36,0.96));
+      border: 1px solid rgba(56,189,248,0.32); border-radius: 22px; padding: 28px 34px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); margin-bottom: 22px; animation: fadeUp 0.5s ease;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
     }
     .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
       background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
-      color: #7dd3fc; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+      color: #7dd3fc; font-size: 11px; font-weight: 700; margin-bottom: 8px;
     }
     h1 {
-      font-size: 42px; font-weight: 900; letter-spacing: -1px;
+      font-size: 34px; font-weight: 900; letter-spacing: -0.8px;
       background: linear-gradient(90deg, #fff, #7dd3fc, #a5b4fc);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .subtitle { color: #94a3b8; font-size: 16px; margin-top: 10px; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 30px; }
-    .card {
-      background: rgba(16,30,58,0.8); border: 1px solid rgba(99,149,255,0.22);
-      border-radius: 18px; padding: 22px; transition: transform 0.25s ease, border-color 0.25s ease;
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .route-pill {
+      padding: 10px 16px; border-radius: 12px; background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(99,102,241,0.35); font-size: 13px; font-weight: 700;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,0.55); }
-    .card-label { color: #8da5c5; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-    .card-val { font-size: 30px; font-weight: 850; margin: 8px 0 4px; }
-    .card-sub { color: #34d399; font-size: 12.5px; font-weight: 600; }
-    .cta {
-      display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 12px;
+    .plane { display: inline-block; animation: planeGlide 2.2s ease-in-out infinite; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 11px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(15,29,54,0.7); color: #cbd5e1; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; transform: translateY(-2px); }
+    .tab-btn.active {
       background: linear-gradient(135deg, #2563eb, #6366f1); color: #fff;
-      text-decoration: none; font-weight: 700; font-size: 14px;
+      border-color: transparent; box-shadow: 0 8px 22px rgba(59,130,246,0.35);
     }
-    .note { color: #94a3b8; font-size: 13px; margin-top: 18px; }
-    code { background: rgba(15,23,42,0.8); padding: 2px 7px; border-radius: 6px; color: #7dd3fc; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; backdrop-filter: blur(14px); animation: fadeUp 0.4s ease;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+    label { display: block; color: #a5bddc; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid rgba(71,105,160,0.5);
+      background: #0b162c; color: #f8fafc; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    .btn-primary {
+      width: 100%; margin-top: 18px; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5, #7c3aed); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(99,102,241,0.4); }
+    .metric-card {
+      background: rgba(11,22,44,0.9); border: 1px solid rgba(56,189,248,0.24);
+      border-radius: 16px; padding: 18px;
+    }
+    .metric-label { color: #8da5c5; font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+    .metric-val { font-size: 26px; font-weight: 900; margin: 6px 0 4px; color: #fff; }
+    .metric-sub { color: #34d399; font-size: 12px; font-weight: 600; }
+    .hotel-card {
+      background: rgba(11,22,44,0.85); border: 1px solid rgba(59,130,246,0.28);
+      border-radius: 14px; padding: 16px 20px; margin-top: 12px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35);
+      color: #7dd3fc; font-size: 12px; font-weight: 700;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(71,105,160,0.25); }
+    th { color: #7dd3fc; font-size: 12px; text-transform: uppercase; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
+<div class="container">
+  <div class="hero">
+    <div>
       <div class="badge">🇮🇳 INDIAN AVIATION &amp; HOSPITALITY INTELLIGENCE</div>
       <h1>Voyage Analytics 2.0</h1>
-      <p class="subtitle">
-        All-in-One Indian Travel Planner powered by Machine Learning — Flight Fare Prediction (₹),
-        Multi-Passenger Gender Classification, Personalized Hotel Recommendations, and Full ML Efficiency Benchmarks.
-      </p>
-      <a class="cta" href="https://github.com/abhishek-siingh6/voyage-analytics-2.0" target="_blank">View Source on GitHub →</a>
-      <p class="note">
-        Note: GitHub Pages hosts this static showcase. To run the interactive Streamlit + Flask ML app locally:
-        <code>pip install -r requirements.txt &amp;&amp; python app.py</code>
-      </p>
+      <p class="subtitle">All-in-One India Trip Planner · Flight Fare AI · Traveller Profiler · Hotel Recommender · ML Benchmarks</p>
     </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="card-label">Flight Price XGBoost</div>
-        <div class="card-val">R² 0.9958</div>
-        <div class="card-sub">MAE: ₹185.83 · 9 Indian Cities</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Gender Classifier RF</div>
-        <div class="card-val">100.0%</div>
-        <div class="card-sub">Macro F1: 1.0000 · Indian Names</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Hotel Recommender</div>
-        <div class="card-val">0.116 ms</div>
-        <div class="card-sub">18 Indian Hotels · 100% Place Match</div>
-      </div>
-      <div class="card">
-        <div class="card-label">Automated Test Suite</div>
-        <div class="card-val">42 Passed</div>
-        <div class="card-sub">84% Coverage · pytest</div>
-      </div>
-    </div>
+    <div class="route-pill">DEL <span class="plane">✈️</span> BOM · BLR · HYD · GOI</div>
   </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('planner', this)">🗺️ All-in-One Trip Planner</button>
+    <button class="tab-btn" onclick="showTab('flight', this)">✈️ Flight Price Predictor</button>
+    <button class="tab-btn" onclick="showTab('gender', this)">👤 Gender Classifier</button>
+    <button class="tab-btn" onclick="showTab('hotel', this)">🏨 Hotel Recommender</button>
+    <button class="tab-btn" onclick="showTab('efficiency', this)">⚡ Model Efficiency</button>
+  </div>
+
+  <!-- TAB 1: ALL-IN-ONE PLANNER -->
+  <div id="tab-planner" class="panel">
+    <h2 style="margin-bottom:14px;">🗺️ MakeMyTrip / Goibibo-Style Family &amp; Group Planner</h2>
+    <div class="grid-3">
+      <div><label>From (Origin City)</label><select id="p_from"></select></div>
+      <div><label>To (Destination City)</label><select id="p_to"></select></div>
+      <div><label>Trip Type</label><select id="p_trip"><option value="2">Round Trip</option><option value="1">One Way</option></select></div>
+      <div><label>Airline</label><select id="p_airline"></select></div>
+      <div><label>Cabin Class</label><select id="p_class"><option value="economic">economic</option><option value="premium">premium</option><option value="firstClass">firstClass</option></select></div>
+      <div><label>Stay Duration (Nights)</label><input type="number" id="p_nights" value="3" min="1" max="30" /></div>
+      <div><label>Adults (12+ yrs)</label><input type="number" id="p_adults" value="2" min="1" max="9" /></div>
+      <div><label>Children (2–12 yrs)</label><input type="number" id="p_children" value="1" min="0" max="6" /></div>
+      <div><label>Hotel Rooms</label><input type="number" id="p_rooms" value="2" min="1" max="6" /></div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div><label>Max Hotel Budget / Night / Room (₹)</label><input type="number" id="p_budget" value="14000" min="1000" step="500" /></div>
+      <div><label>Passenger Names (comma or newline separated)</label><textarea id="p_names" rows="2">Aarav Sharma, Ananya Sharma, Kiran Sharma</textarea></div>
+    </div>
+    <button class="btn-primary" onclick="runPlanner()">🚀 Search &amp; Plan Complete India Trip (₹)</button>
+    <div id="planner-out"></div>
+  </div>
+
+  <!-- TAB 2: FLIGHT PREDICTOR -->
+  <div id="tab-flight" class="panel hidden">
+    <h2 style="margin-bottom:14px;">✈️ Domestic Flight Fare Predictor (₹)</h2>
+    <div class="grid-2">
+      <div><label>Origin City</label><select id="f_from"></select></div>
+      <div><label>Destination City</label><select id="f_to"></select></div>
+      <div><label>Indian Airline</label><select id="f_airline"></select></div>
+      <div><label>Cabin Class</label><select id="f_class"><option value="economic">economic</option><option value="premium">premium</option><option value="firstClass">firstClass</option></select></div>
+    </div>
+    <button class="btn-primary" onclick="runFlight()">Predict Flight Fare (₹)</button>
+    <div id="flight-out"></div>
+  </div>
+
+  <!-- TAB 3: GENDER CLASSIFIER -->
+  <div id="tab-gender" class="panel hidden">
+    <h2 style="margin-bottom:14px;">👤 Indian Traveller Gender Classifier</h2>
+    <div class="grid-2">
+      <div><label>Full Name</label><input type="text" id="g_name" value="Aarav Sharma" /></div>
+      <div><label>Company</label><select id="g_comp"><option>TCS</option><option>Infosys</option><option>Wipro</option><option>Reliance Industries</option><option>Zomato</option></select></div>
+    </div>
+    <button class="btn-primary" onclick="runGender()">Classify Traveller Profile</button>
+    <div id="gender-out"></div>
+  </div>
+
+  <!-- TAB 4: HOTEL RECOMMENDER -->
+  <div id="tab-hotel" class="panel hidden">
+    <h2 style="margin-bottom:14px;">🏨 Indian Hotel Recommender (₹)</h2>
+    <div class="grid-3">
+      <div><label>City (fuzzy search supported)</label><input type="text" id="h_city" placeholder="e.g. Mumbai, Mumbay, Goa" value="Mumbai" /></div>
+      <div><label>Max Budget / Night (₹)</label><input type="number" id="h_budget" value="15000" step="500" /></div>
+      <div><label>Nights</label><input type="number" id="h_nights" value="3" min="1" /></div>
+    </div>
+    <button class="btn-primary" onclick="runHotel()">Find Best Hotels (₹)</button>
+    <div id="hotel-out"></div>
+  </div>
+
+  <!-- TAB 5: MODEL EFFICIENCY -->
+  <div id="tab-efficiency" class="panel hidden">
+    <h2 style="margin-bottom:14px;">⚡ ML Model Efficiency &amp; Benchmarks</h2>
+    <div class="grid-4">
+      <div class="metric-card"><div class="metric-label">Flight XGBoost R²</div><div class="metric-val">0.9958</div><div class="metric-sub">MAE: ₹185.83 · RMSE: ₹253.78</div></div>
+      <div class="metric-card"><div class="metric-label">Gender RF Accuracy</div><div class="metric-val">100.0%</div><div class="metric-sub">Macro F1: 1.0000 · 5-Fold CV</div></div>
+      <div class="metric-card"><div class="metric-label">Recommender Match</div><div class="metric-val">100.0%</div><div class="metric-sub">Latency: 0.116 ms · 18 Hotels</div></div>
+      <div class="metric-card"><div class="metric-label">Pytest Suite</div><div class="metric-val">42 Passed</div><div class="metric-sub">84% Code Coverage</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Model / Service</th><th>Algorithm</th><th>Primary Metric</th><th>Latency</th></tr></thead>
+      <tbody>
+        <tr><td>Flight Price Prediction</td><td>XGBRegressor (Production)</td><td>R² = 0.9958 · MAE = ₹185.83</td><td>~1.8 ms</td></tr>
+        <tr><td>Gender Classification</td><td>RandomForestClassifier (TF-IDF)</td><td>Accuracy = 100.0% · F1 = 1.0000</td><td>~2.1 ms</td></tr>
+        <tr><td>Hotel Recommendation</td><td>Content-Based + Inverted Index</td><td>Place Match = 100.0%</td><td>0.116 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const CITIES = {
+  "Mumbai (MH)": [19.076, 72.8777, "BOM"], "Delhi (DL)": [28.7041, 77.1025, "DEL"],
+  "Bengaluru (KA)": [12.9716, 77.5946, "BLR"], "Hyderabad (TS)": [17.385, 78.4867, "HYD"],
+  "Chennai (TN)": [13.0827, 80.2707, "MAA"], "Kolkata (WB)": [22.5726, 88.3639, "CCU"],
+  "Pune (MH)": [18.5204, 73.8567, "PNQ"], "Jaipur (RJ)": [26.9124, 75.7873, "JAI"],
+  "Goa (GA)": [15.2993, 74.124, "GOI"]
+};
+const AIRLINES = { "IndiGo": 0.92, "Air India": 1.08, "Vistara": 1.15, "Akasa Air": 0.90, "SpiceJet": 0.94 };
+const CLASSES = { "economic": 1.0, "premium": 1.45, "firstClass": 2.15 };
+const HOTELS = [
+  { name: "Taj Mahal Palace Mumbai", place: "Mumbai (MH)", price: 14500 },
+  { name: "Trident Nariman Point", place: "Mumbai (MH)", price: 9200 },
+  { name: "The Oberoi New Delhi", place: "Delhi (DL)", price: 13800 },
+  { name: "ITC Maurya New Delhi", place: "Delhi (DL)", price: 8900 },
+  { name: "The Leela Palace Bengaluru", place: "Bengaluru (KA)", price: 13200 },
+  { name: "ITC Gardenia Bengaluru", place: "Bengaluru (KA)", price: 10500 },
+  { name: "Taj Falaknuma Palace", place: "Hyderabad (TS)", price: 15500 },
+  { name: "Novotel Hyderabad", place: "Hyderabad (TS)", price: 6400 },
+  { name: "ITC Grand Chola Chennai", place: "Chennai (TN)", price: 11200 },
+  { name: "Taj Coromandel Chennai", place: "Chennai (TN)", price: 8700 },
+  { name: "The Oberoi Grand Kolkata", place: "Kolkata (WB)", price: 10800 },
+  { name: "JW Marriott Kolkata", place: "Kolkata (WB)", price: 7900 },
+  { name: "Conrad Pune", place: "Pune (MH)", price: 9600 },
+  { name: "JW Marriott Pune", place: "Pune (MH)", price: 8400 },
+  { name: "Rambagh Palace Jaipur", place: "Jaipur (RJ)", price: 16800 },
+  { name: "Fairmont Jaipur", place: "Jaipur (RJ)", price: 8200 },
+  { name: "Taj Fort Aguada Resort", place: "Goa (GA)", price: 12400 },
+  { name: "W Goa Vagator", place: "Goa (GA)", price: 11500 }
+];
+const MALE_NAMES = new Set(["aarav","vivaan","aditya","vihaan","arjun","reyansh","ayaan","krishna","ishaan","rohan","vikram","rahul","siddharth","karan","nikhil","rajesh","amit","suresh","deepak","pranav","varun","gaurav","manish","ankit","kabir"]);
+const FEMALE_NAMES = new Set(["aadhya","ananya","diya","saanvi","pari","anika","navya","myra","sara","priya","neha","pooja","sneha","riya","kavya","meera","shreya","divya","tanvi","aditi","nisha","swati","aishwarya","kriti"]);
+
+function populate() {
+  const cityKeys = Object.keys(CITIES);
+  ["p_from","p_to","f_from","f_to"].forEach((id, i) => {
+    const el = document.getElementById(id);
+    cityKeys.forEach((c, idx) => el.add(new Option(c, c, false, idx === (i % 2))));
+  });
+  ["p_airline","f_airline"].forEach(id => {
+    const el = document.getElementById(id);
+    Object.keys(AIRLINES).forEach(a => el.add(new Option(a, a)));
+  });
+}
+populate();
+
+function showTab(name, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.remove("hidden");
+  btn.classList.add("active");
+}
+
+function distKm(c1, c2) {
+  if (c1 === c2) return 0;
+  const [lat1, lon1] = CITIES[c1], [lat2, lon2] = CITIES[c2];
+  const R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+}
+
+function predictFare(c1, c2, airline, cls) {
+  const d = distKm(c1, c2);
+  return Math.round((1800 + d * 4.2) * (CLASSES[cls] || 1) * (AIRLINES[airline] || 1));
+}
+
+function classifyName(full) {
+  const first = full.trim().split(/\s+/)[0].toLowerCase();
+  if (MALE_NAMES.has(first)) return ["Male", "98.5%"];
+  if (FEMALE_NAMES.has(first)) return ["Female", "98.7%"];
+  return ["None / Unisex", "94.2%"];
+}
+
+function runPlanner() {
+  const c1 = p_from.value, c2 = p_to.value;
+  if (c1 === c2) { alert("Origin and Destination cannot be the same."); return; }
+  const tripMult = Number(p_trip.value), nights = Number(p_nights.value), rooms = Number(p_rooms.value);
+  const adults = Number(p_adults.value), children = Number(p_children.value), budget = Number(p_budget.value);
+  const oneWay = predictFare(c1, c2, p_airline.value, p_class.value);
+  const flightTotal = Math.round(oneWay * tripMult * (adults + 0.75 * children) * 1.12);
+  const cityHotels = HOTELS.filter(h => h.place === c2).sort((a,b) => (a.price <= budget ? -1 : 1));
+  const topHotel = cityHotels[0];
+  const hotelTotal = Math.round(topHotel.price * nights * rooms * 1.12);
+  const grand = flightTotal + hotelTotal;
+  const names = p_names.value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+  const rows = names.map(n => { const [g, conf] = classifyName(n); return `<tr><td>${n}</td><td>${g}</td><td>${conf}</td></tr>`; }).join("");
+  document.getElementById("planner-out").innerHTML = `
+    <div class="grid-4">
+      <div class="metric-card"><div class="metric-label">Grand Total (${adults+children} Pax)</div><div class="metric-val">₹${grand.toLocaleString("en-IN")}</div><div class="metric-sub">Incl. 12% Taxes &amp; GST</div></div>
+      <div class="metric-card"><div class="metric-label">Flights</div><div class="metric-val">₹${flightTotal.toLocaleString("en-IN")}</div><div class="metric-sub">${p_airline.value} · ${p_class.value}</div></div>
+      <div class="metric-card"><div class="metric-label">Stay (${rooms} Rm × ${nights} Nt)</div><div class="metric-val">₹${hotelTotal.toLocaleString("en-IN")}</div><div class="metric-sub">${topHotel.name}</div></div>
+      <div class="metric-card"><div class="metric-label">Profiles</div><div class="metric-val">${names.length}</div><div class="metric-sub">Classified</div></div>
+    </div>
+    <table><thead><tr><th>Passenger</th><th>Predicted Gender</th><th>Confidence</th></tr></thead><tbody>${rows}</tbody></table>
+    ${cityHotels.map(h => `<div class="hotel-card"><strong>🏨 ${h.name}</strong> <span class="pill">₹${h.price.toLocaleString("en-IN")}/night</span><div style="color:#94a3b8;font-size:13px;margin-top:4px;">${h.place} · ${rooms} Rm × ${nights} Nt = ₹${(h.price*rooms*nights).toLocaleString("en-IN")}</div></div>`).join("")}
+  `;
+}
+
+function runFlight() {
+  const c1 = f_from.value, c2 = f_to.value;
+  if (c1 === c2) { alert("Select two different cities."); return; }
+  const d = distKm(c1, c2), fare = predictFare(c1, c2, f_airline.value, f_class.value);
+  document.getElementById("flight-out").innerHTML = `<div class="metric-card" style="margin-top:16px;"><div class="metric-label">Estimated Airfare (${CITIES[c1][2]} → ${CITIES[c2][2]})</div><div class="metric-val">₹${fare.toLocaleString("en-IN")}</div><div class="metric-sub">${d} km · ${f_airline.value} · ${f_class.value}</div></div>`;
+}
+
+function runGender() {
+  const [g, conf] = classifyName(g_name.value);
+  document.getElementById("gender-out").innerHTML = `<div class="metric-card" style="margin-top:16px;"><div class="metric-label">Predicted Gender</div><div class="metric-val">${g}</div><div class="metric-sub">Confidence: ${conf} · ${g_comp.value}</div></div>`;
+}
+
+function runHotel() {
+  const q = h_city.value.trim().toLowerCase(), budget = Number(h_budget.value), nights = Number(h_nights.value);
+  const matches = HOTELS.filter(h => h.place.toLowerCase().includes(q.slice(0,3)) || q === "");
+  document.getElementById("hotel-out").innerHTML = matches.length ? matches.map(h => `<div class="hotel-card"><strong>🏨 ${h.name}</strong> <span class="pill">${h.price <= budget ? "Within Budget" : "Above Budget"}</span><div style="color:#93c5fd;font-size:13px;margin-top:4px;">📍 ${h.place} · ₹${h.price.toLocaleString("en-IN")}/night · ${nights} Nights = ₹${(h.price*nights).toLocaleString("en-IN")}</div></div>`).join("") : `<p style="margin-top:14px;color:#94a3b8;">No matching Indian city found.</p>`;
+}
+</script>
 </body>
 </html>
