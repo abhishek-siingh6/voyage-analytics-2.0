@@ -469,8 +469,11 @@ function runPlanner() {
   const out = document.getElementById("planner-results");
   out.classList.remove("hidden");
   out.innerHTML = `
+    <div id="live-realtime-bar" style="margin-bottom:14px;padding:12px 16px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>🟢 <strong>Fetching live real-time weather &amp; INR exchange rates...</strong></span>
+    </div>
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Grand Total (${adults+children} Pax)</div><div class="kpi-val">₹${grand.toLocaleString("en-IN")}</div><div class="kpi-sub">Incl. 12% GST · ${tripMult===2?'Round Trip':'One Way'}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Grand Total (${adults+children} Pax)</div><div class="kpi-val">₹${grand.toLocaleString("en-IN")}</div><div class="kpi-sub" id="live-fx-sub">Incl. 12% GST · ${tripMult===2?'Round Trip':'One Way'}</div></div>
       <div class="kpi-card"><div class="kpi-label">Best Flight (${AIRLINES[0].name})</div><div class="kpi-val">₹${flightTotal.toLocaleString("en-IN")}</div><div class="kpi-sub">${distKm(c1,c2)} km · ${cls}</div></div>
       <div class="kpi-card"><div class="kpi-label">Stay (${nights} Nt)</div><div class="kpi-val">₹${hotelTotal.toLocaleString("en-IN")}</div><div class="kpi-sub">${topHotel.name}</div></div>
       <div class="kpi-card"><div class="kpi-label">AI Profiles</div><div class="kpi-val">${names.length}</div><div class="kpi-sub">Gender Classified</div></div>
@@ -482,6 +485,28 @@ function runPlanner() {
     <h3 style="margin:18px 0 8px;">🏨 Top Hotels in ${c2}</h3>
     <div class="hotel-grid">${cityHotels.map(h => `<div class="hotel-card"><img class="hotel-img" src="${HOTEL_IMG}" alt="${h.name}" /><div class="hotel-body"><div><strong>${h.name}</strong> <span class="badge-pass">${h.rating}</span></div><div style="font-size:12px;color:var(--muted);">${h.tags.join(" · ")}</div><div><strong style="font-size:18px;color:var(--neon-cyan);">₹${h.price.toLocaleString("en-IN")}</strong> / night</div></div></div>`).join("")}</div>
   `;
+  fetchLiveRealtime(c2, grand);
+}
+
+async function fetchLiveRealtime(destCity, grandInr) {
+  const [lat, lon] = CITIES[destCity];
+  const bar = document.getElementById("live-realtime-bar");
+  try {
+    const [wRes, fxRes] = await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`),
+      fetch(`https://api.frankfurter.app/latest?from=INR&to=USD,EUR,GBP`)
+    ]);
+    const wData = await wRes.json();
+    const fxData = await fxRes.json();
+    const cw = wData.current_weather;
+    const usd = Math.round(grandInr * fxData.rates.USD);
+    const eur = Math.round(grandInr * fxData.rates.EUR);
+    bar.innerHTML = `<span>🟢 <strong>LIVE ${destCity} Weather:</strong> ${cw.temperature}°C · Wind ${cw.windspeed} km/h</span><span>💱 <strong>Live FX:</strong> $${usd.toLocaleString()} USD · €${eur.toLocaleString()} EUR</span>`;
+    const fxSub = document.getElementById("live-fx-sub");
+    if (fxSub) fxSub.textContent = `≈ $${usd.toLocaleString()} USD · €${eur.toLocaleString()} EUR`;
+  } catch (e) {
+    bar.innerHTML = `<span>⚡ <strong>Offline AI Mode:</strong> Using cached Indian aviation &amp; hotel models.</span>`;
+  }
 }
 
 function runFlightsOnly() {
